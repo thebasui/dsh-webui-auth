@@ -1095,7 +1095,7 @@ function installRouteGate(ctx, admit, log) {
 
   // 已包装的路由打标记，避免重复包装
   const wrapped = new WeakSet()
-  const PROTECTED_PREFIXES = [API_PREFIX, PLUGINS_PREFIX]
+  const PROTECTED_PREFIXES = [API_PREFIX, PLUGINS_PREFIX, '/pmp-dsh-tavern']
   // 顶层 exact 路由里也可能有受保护前缀的成员（实测：client-hmr 的 `/plugins/events`
   // SSE 就是一条）。路由表对 exact 的优先级高于 prefix，只包装 prefix 会让这类路由
   // 绕过闸门——匿名 GET 就能拿到整个客户端插件图（插件 id、bundle URL、revision），
